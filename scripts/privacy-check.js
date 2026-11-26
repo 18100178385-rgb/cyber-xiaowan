@@ -1,11 +1,21 @@
 #!/usr/bin/env node
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '..');
 const packageRoots = ['README.md', 'SKILL.md', 'START.md', 'agents', 'bin', 'package.json', 'pet', 'references', 'scripts'];
+
+// Repository-only materials are intentionally omitted from the npm archive.
+for (const extra of ['RELEASE_NOTES.md', 'eval']) {
+  try {
+    await lstat(path.join(repoRoot, extra));
+    packageRoots.push(extra);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
 
 const forbiddenContent = [
   { label: '本机绝对路径', pattern: /(?:\/Users\/|\/home\/[^/\s]+\/|[A-Za-z]:\\Users\\)/ },
@@ -19,12 +29,15 @@ const forbiddenName = /(?:^|[._-])(?:\.env|credentials?|secrets?|private|tokens?
 
 async function collect(relativePath) {
   const absolutePath = path.join(repoRoot, relativePath);
-  const entries = await readdir(absolutePath, { withFileTypes: true }).catch(() => null);
-  if (!entries) return [relativePath];
+  const stat = await lstat(absolutePath);
+  if (stat.isSymbolicLink()) throw new Error('发布文件含符号链接: ' + relativePath);
+  if (!stat.isDirectory()) return [relativePath];
+  const entries = await readdir(absolutePath, { withFileTypes: true });
 
   const files = [];
   for (const entry of entries) {
     const child = path.join(relativePath, entry.name);
+    if (entry.isSymbolicLink()) throw new Error('发布文件含符号链接: ' + child);
     if (entry.isDirectory()) files.push(...await collect(child));
     else if (entry.isFile()) files.push(child);
   }
@@ -37,8 +50,7 @@ const errors = [];
 for (const relativePath of files) {
   if (forbiddenName.test(relativePath)) errors.push(`${relativePath}: 可疑文件名`);
 
-  const text = await readFile(path.join(repoRoot, relativePath), 'utf8').catch(() => null);
-  if (text === null) continue;
+  const text = await readFile(path.join(repoRoot, relativePath), 'utf8');
   for (const check of forbiddenContent) {
     if (check.pattern.test(text)) errors.push(`${relativePath}: ${check.label}`);
   }

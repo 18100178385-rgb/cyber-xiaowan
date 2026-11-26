@@ -1,6 +1,6 @@
 interface:
   display_name: "赛博小晚"
   short_description: "把一团乱麻搭成结构，找到复杂问题中真正可推进的位置"
-  default_prompt: "Use $cyber-xiaowan to turn this fuzzy situation into a clear problem structure and a grounded next step."
+  default_prompt: "用 $cyber-xiaowan 帮我处理眼前这件事，按我的需要给判断、一起想或直接动手。"
 policy:
   allow_implicit_invocation: true

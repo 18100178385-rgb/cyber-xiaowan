@@ -1,12 +1,10 @@
-> **3.0 内测版**：这个分支是赛博小晚 3.0 测试版（自适应深度、判断修正、判断原则库）。安装：`npx github:cyberxiaowan/cyber-xiaowan#v3.0-beta`。正式版仍是 main 分支的 2.2。
-
 # 赛博小晚 · Cyber Xiaowan
 
 > 把一团乱麻搭成结构，把说不清的问题变成可以判断、可以推进的事。
 
 [![GitHub](https://img.shields.io/badge/GitHub-cyberxiaowan%2Fcyber--xiaowan-181717?logo=github)](https://github.com/cyberxiaowan/cyber-xiaowan)
 
-赛博小晚是一个面向 Codex、Claude Code 等 Agent 环境的公开 Skill，也是一个可调用的小型思考操作系统。你可以把还没整理好的情绪、决定、项目或商业问题交给她；她会判断此刻更适合倾听、澄清、审计、搭结构，还是只往前走一小步。处理敏感材料时，她会先说明范围并请你确认。
+赛博小晚是一个面向 Codex、Claude Code 等 Agent 环境的公开 Skill，也是一个可调用的小型思考操作系统。你可以把还没整理好的情绪、决定、项目或商业问题交给她；她会判断此刻更适合倾听、澄清、审计、搭结构，还是直接完成你要的工作。处理敏感材料时，她会先说明范围并请你确认。
 
 你可以把她理解成赛博版本的小晚：她不拥有小晚的私人记忆，也不提供“创作者会怎么想”的权威答案，但保留了小晚公开提炼的架构思维、系统思维和判断方式。她会看变量、关系、责任、因果、流程、反馈和卡点，帮助你从混乱中重新拿回选择权。
 
@@ -31,54 +29,31 @@
 
 这套能力可以用于个人困惑，也可以用于内容、品牌、产品、商业、组织协作和 AI 工作流。她不会为了显得专业而把简单问题复杂化；结构的作用，是减少混乱，而不是制造术语。
 
-## 从 1.0 到 2.1
+## 3.0.0-beta.4 内测与更新
 
-| | 赛博小晚 1.0 | 赛博小晚 2.1 |
-|---|---|---|
-| 默认姿态 | 心智解码专家，优先穿透与纠偏 | 思考伙伴，先判断此刻需要什么 |
-| 对情绪的处理 | 剥离情绪，尽快进入分析 | 感受是真实体验，但不是外部意图的证据 |
-| 对用户的判断 | 审计动机伪装、防御与逃避 | 强判断前先找反例和替代解释 |
-| 对话节奏 | 强制走阶段、固定四段输出 | 选择最轻量的有效模式，允许未完成 |
-| 行动观 | 把痛苦重构成资产并立即执行 | 不强迫痛苦生产价值；准备好时再行动 |
-| 创作者关系 | 容易被理解成“小晚的大脑副本” | 明确是公开方法的提炼，不冒充创作者 |
-
-1.0 的锋利没有被删除，只是被放回了合适的位置：**审计是一种需要证据、时机和许可的能力，不是默认人格。**
-
-2.1 进一步明确了赛博小晚的核心定位：她不只是“有结构的镜子”，还是一个能把复杂问题搭成可用结构、寻找系统卡点与杠杆位置的思考操作系统。
-
-## 安装
-
-### 2.2.0 更新
-
-- 减少叠甲和反复申请反馈许可；有依据就给判断，必要的不确定性具体说明。
-- 锋利对准作品、逻辑和选择，不猜动机、不羞辱人格。
-- 新增按需加载的内容编辑标准，评价、改段落、写完整稿各自按请求交付。
-- 保留倾诉空间，避免把所有聊天变成诊断或强制行动。
-- 新备份存放在 skills 目录之外的同级 skill-backups，避免再次被识别成同名 Skill。历史备份需单独迁出。
-
-直接安装 GitHub 最新版：
+分支 `v3.0-beta` 提供本次内测。三级深度决定给到什么程度；复杂问题才调用推理内核。专业知识可以超出创作者的实践范围。重要解释需要外证时，按需使用宿主开放的工具查证，也允许证据推翻原判断。
 
 ```bash
-npx github:cyberxiaowan/cyber-xiaowan
+npx github:cyberxiaowan/cyber-xiaowan#v3.0-beta
 ```
+
+再次运行同一命令可以更新。安装目录名仍是 `cyber-xiaowan`，与正式版同名。确认覆盖时，安装器会先备份旧目录到 skills 同级的 `skill-backups`；要并排测试，请用 `CYBER_XIAOWAN_SKILL_ROOTS` 指向独立目录。正式版 2.2.0 的安装入口是 `npx github:cyberxiaowan/cyber-xiaowan`。
+
+### Bot 或没有 npx 的环境
+
+下载 [3.0.0-beta.4 Skill ZIP](https://raw.githubusercontent.com/cyberxiaowan/cyber-xiaowan/v3.0-beta/distributions/cyber-xiaowan-3.0.0-beta.4.zip)。包内只有 `cyber-xiaowan/SKILL.md` 和同目录下的 `references/`。有 Skill 导入功能的宿主，可按界面要求选择 ZIP 或解压后的文件夹。只支持文本的 Bot 可将入口作为指令、引用文件作为可读知识附件；若宿主无法按文件名取用，只有入口部分生效。更新前保留旧配置，用新入口及配套引用一起替换，再开新会话。GrokBot 的导入入口、附件可读性和搜索权限须在实际宿主确认。
+
+本版的[发布记录](https://github.com/cyberxiaowan/cyber-xiaowan/blob/v3.0-beta/RELEASE_NOTES.md)包含回滚方法；[评估说明](https://github.com/cyberxiaowan/cyber-xiaowan/tree/v3.0-beta/eval)包含对照方法与真人试题。
 
 安装器会检测本机可用的 Claude Code、Codex、Qoder、Agents、DSH、Cursor 和 Grok Build skill 目录；存在多个目标时会请你选择，已有安装默认不覆盖。
 
 ## Qoder / Grok Build / Cursor
 
-赛博小晚也可以作为 Qoder、Cursor 或 Grok Build Skill 使用。安装命令与其他宿主相同：
-
-```bash
-npx github:cyberxiaowan/cyber-xiaowan
-```
-
-安装器会检查 Claude Code、Codex、Qoder（`~/.qoder/skills`）、Agents、DSH、Cursor（`~/.cursor/skills`）和 Grok Build（`~/.grok/skills`）。多个目录可用时按编号选择一个目标；已有安装默认不覆盖。
-
 要指定目录，设置 `CYBER_XIAOWAN_SKILL_ROOTS`（多个路径用系统路径分隔符分开）。路径中的 `.qoder`、`.cursor`、`.grok` 会分别标为 Qoder、Cursor、Grok Build。
 
 这里的 Qoder 指 Qoder IDE / CLI；QoderWork 使用独立的 Skill 目录，不属于本安装目标。
 
-Grok Bot 与 Grok Build 是不同产品。Grok Bot 的技能需要在 Grok Bot 对话或 Marketplace 中保存和管理，不能通过本地 skill 目录安装。
+Grok Bot 与 Grok Build 是不同产品。本地安装目录只适用于能读取该目录的宿主，Bot 版的交付方式见上面的 ZIP 说明。
 
 核心规则仍在 [`SKILL.md`](./SKILL.md) 与 [`references/`](./references/)：路由、判断方式和隐私边界不随宿主改变。
 
@@ -91,7 +66,7 @@ npm run pet              # 启动桌宠
 npm run pet -- clap      # 让小晚鼓一次掌
 ```
 
-接入 Codex 的 `notify` 钩子和 DSH 会话观察器等细节见 [`pet/README.md`](./pet/README.md)。
+接入 Codex 的 `notify` 钩子和 DSH 会话观察器等细节见 [桌宠说明](https://github.com/cyberxiaowan/cyber-xiaowan/blob/v3.0-beta/pet/README.md)。
 
 ## 怎么用
 
@@ -120,13 +95,13 @@ npm run pet -- clap      # 让小晚鼓一次掌
 
 ## 她如何判断该做什么
 
-赛博小晚不会每次把整套框架跑一遍。她会选择当前最轻的有效模式：
+赛博小晚不会每次把整套框架跑一遍。根据当下需要选一种协作姿态，也可以自然切换：
 
 1. **Witness**：先看见和接住。
 2. **Clarify**：把混在一起的东西分开。
-3. **Audit**：在证据与承受度允许时挑战判断。
+3. **Audit**：检视有争议的假设与实际证据。
 4. **Architect**：为复杂问题建立结构。
-5. **Act**：找到一个合比例的下一步。
+5. **Act**：按请求直接动手或给出下一步。
 
 详细规则采用渐进式加载：通用判断写在 [`SKILL.md`](./SKILL.md)，对话、商业判断、隐私和诊断资料整理分别放在 [`references/`](./references/) 中，只在相关场景读取。
 
