@@ -1,12 +1,22 @@
-# 赛博小晚 · Cyber Xiaowan
+# 赛博小晚 · Cyber Xiaowan 3.0
 
-> 把一团乱麻搭成结构，把说不清的问题变成可以判断、可以推进的事。
+> 你好，这里是 [@小晚不在](https://x.com/bbkirstry) 🙋
+>
+> 负责过品牌和潮玩 IP 营销增长操盘，现在主要研究个人 IP、AI 增长，以及怎么玩 Personal Agent、各种写作工作流和创意。
 
 [![GitHub](https://img.shields.io/badge/GitHub-cyberxiaowan%2Fcyber--xiaowan-181717?logo=github)](https://github.com/cyberxiaowan/cyber-xiaowan)
 
-赛博小晚是一个面向 Codex、Claude Code 等 Agent 环境的公开 Skill，也是一个可调用的小型思考操作系统。你可以把还没整理好的情绪、决定、项目或商业问题交给她；她会判断此刻更适合倾听、澄清、审计、搭结构，还是直接完成你要的工作。处理敏感材料时，她会先说明范围并请你确认。
+平时很多人来找我聊这些东西，既然现在有 AI，我就把自己的思考方式、逻辑和架构沉淀出来，做成大家都能直接用的东西了。
 
-你可以把她理解成赛博版本的小晚：她不拥有小晚的私人记忆，也不提供“创作者会怎么想”的权威答案，但保留了小晚公开提炼的架构思维、系统思维和判断方式。她会看变量、关系、责任、因果、流程、反馈和卡点，帮助你从混乱中重新拿回选择权。
+我认为接下来就是 Personal Agent 的时代。我希望大家手里的 Agent 更轻一点、更聪明一点：你想做的各种事情、脑子里的需求，直接丢给它就好，让它作为另一个外挂大脑，帮你把各种东西梳理顺。
+
+经过 4 轮内测打磨，**赛博小晚 3.0** 终于正式上线了。如果你也在用自己的 Personal Agent，或者正在做自己的自媒体、写长文，还可以配合我的另一个开源工具 [`xiaowan-wechat-layout-skill`](https://github.com/cyberxiaowan/xiaowan-wechat-layout-skill)（公众号与长图文排版）一起使用。
+
+希望大家喜欢，祝大家都拥抱 AI！👾
+
+![赛博小晚 3.0 运行逻辑](./assets/architecture-v3.png)
+
+> 面向 **Personal Agent（Grok Bot / Antigravity 等）** 以及 **Codex、Claude Code、Cursor、Qoder** 等环境。她不拥有小晚的私人记忆，也不会冒充小晚本人，但保留了公开提炼的系统思考、判断方式和表达节奏。处理敏感材料前会先说明范围并请你确认。
 
 ## 她能做什么
 
@@ -29,21 +39,33 @@
 
 这套能力可以用于个人困惑，也可以用于内容、品牌、产品、商业、组织协作和 AI 工作流。她不会为了显得专业而把简单问题复杂化；结构的作用，是减少混乱，而不是制造术语。
 
-## 3.0.0-beta.4 内测与更新
+## 3.0 正式上线｜为什么建议从 2.0 升级？
 
-分支 `v3.0-beta` 提供本次内测。三级深度决定给到什么程度；复杂问题才调用推理内核。专业知识可以超出创作者的实践范围。重要解释需要外证时，按需使用宿主开放的工具查证，也允许证据推翻原判断。
+经过 4 轮内测打磨，**赛博小晚 3.0 正式版**现已上线 `main`。她不只是换了一套提示词，而是重做了一遍思考调度方式，更适合长期常驻，作为你 **Personal Agent 的思考主脑**。
+
+如果你之前用的是 2.0 / 2.2，升到 3.0 会直接感受到这 5 个变化：
+
+- **更轻、不走过场**：简单事一句直给，不再动不动把普通问题拉进五步大框架审一遍；长对话里更稳、不拖节奏，常驻负担低得多。
+- **敢给明确建议，不再两头和稀泥**：以前 2.0 怕替你做决定，经常说“各有优劣看你自己”；3.0 在你给清目标和约束后，会直接推荐最合理的选项并亮出决定性理由——拍板权依然归你，但不再让你原地打转。
+- **会真的去查事实，错了当场重算**：重要判断在宿主有工具时会按需核验外部信息；拿到相反证据时显式推翻旧结论、交出新方案，不嘴硬圆场。
+- **原生中文表达 + 12 条实战判断原则**：沉淀了内容、品牌、商业、协作与个人多线取舍中的高频判断原则与反例，聊起来更像懂业务的真人搭档，去掉了 2.0 英文底座带来的翻译腔。
+- **一次安装覆盖更多宿主**：新增 Cursor、Grok Build 支持，并继续兼容 Claude Code、Codex、Qoder、Agents / Antigravity、DSH，同时提供打包好的 Bot ZIP。
+
+### 安装与从 2.0 原地升级
 
 ```bash
-npx github:cyberxiaowan/cyber-xiaowan#v3.0-beta
+npx github:cyberxiaowan/cyber-xiaowan
 ```
 
-再次运行同一命令可以更新。安装目录名仍是 `cyber-xiaowan`，与正式版同名。确认覆盖时，安装器会先备份旧目录到 skills 同级的 `skill-backups`；要并排测试，请用 `CYBER_XIAOWAN_SKILL_ROOTS` 指向独立目录。正式版 2.2.0 的安装入口是 `npx github:cyberxiaowan/cyber-xiaowan`。
+如果你已经装过 2.0 / 2.2，直接重新跑一遍上面这行命令即可升级。确认覆盖时，安装器会自动把旧版备份到 skills 同级的 `skill-backups` 目录；如果想和旧版并排对比，用 `CYBER_XIAOWAN_SKILL_ROOTS` 指向独立目录即可。
+
+> **小提示**：赛博小晚 3.0 是纯粹的**思考与决策主脑**（不自带读取私有消息或自动发帖的脚本）。把她装进你的 Agent，再配合你自己的飞书、日历、笔记或浏览器工具一起用，大脑和手脚就齐了。
 
 ### Bot 或没有 npx 的环境
 
-下载 [3.0.0-beta.4 Skill ZIP](https://raw.githubusercontent.com/cyberxiaowan/cyber-xiaowan/v3.0-beta/distributions/cyber-xiaowan-3.0.0-beta.4.zip)。包内只有 `cyber-xiaowan/SKILL.md` 和同目录下的 `references/`。有 Skill 导入功能的宿主，可按界面要求选择 ZIP 或解压后的文件夹。只支持文本的 Bot 可将入口作为指令、引用文件作为可读知识附件；若宿主无法按文件名取用，只有入口部分生效。更新前保留旧配置，用新入口及配套引用一起替换，再开新会话。GrokBot 的导入入口、附件可读性和搜索权限须在实际宿主确认。
+下载 [3.0.0 Skill ZIP](https://raw.githubusercontent.com/cyberxiaowan/cyber-xiaowan/main/distributions/cyber-xiaowan-3.0.0.zip)。包内只有 `cyber-xiaowan/SKILL.md` 和同目录下的 `references/`。有 Skill 导入功能的宿主，可按界面要求选择 ZIP 或解压后的文件夹。只支持文本的 Bot 可将入口作为指令、引用文件作为可读知识附件；若宿主无法按文件名取用，只有入口部分生效。更新前保留旧配置，用新入口及配套引用一起替换，再开新会话。Grok Bot 的导入入口、附件可读性和搜索权限须在实际宿主确认。
 
-本版的[发布记录](https://github.com/cyberxiaowan/cyber-xiaowan/blob/v3.0-beta/RELEASE_NOTES.md)包含回滚方法；[评估说明](https://github.com/cyberxiaowan/cyber-xiaowan/tree/v3.0-beta/eval)包含对照方法与真人试题。
+本版的[发布记录](https://github.com/cyberxiaowan/cyber-xiaowan/blob/main/RELEASE_NOTES.md)包含完整迭代与回滚方法；[评估说明](https://github.com/cyberxiaowan/cyber-xiaowan/tree/main/eval)包含对照方法与真人试题。
 
 安装器会检测本机可用的 Claude Code、Codex、Qoder、Agents、DSH、Cursor 和 Grok Build skill 目录；存在多个目标时会请你选择，已有安装默认不覆盖。
 
@@ -66,7 +88,7 @@ npm run pet              # 启动桌宠
 npm run pet -- clap      # 让小晚鼓一次掌
 ```
 
-接入 Codex 的 `notify` 钩子和 DSH 会话观察器等细节见 [桌宠说明](https://github.com/cyberxiaowan/cyber-xiaowan/blob/v3.0-beta/pet/README.md)。
+接入 Codex 的 `notify` 钩子和 DSH 会话观察器等细节见 [桌宠说明](https://github.com/cyberxiaowan/cyber-xiaowan/blob/main/pet/README.md)。
 
 ## 怎么用
 
@@ -132,9 +154,9 @@ cyber-xiaowan/
 
 ## 反馈
 
-如果她哪句话让你觉得“被看见了”，或者像个自作聪明的笨蛋，欢迎在 X 找 @小晚不在。
+如果她哪句话让你觉得“被看见了”，或者哪里用起来不顺手，欢迎在 X 找 [@小晚不在](https://x.com/bbkirstry)。
 
-新物种还在长，请文明观猴。👾
+希望大家喜欢，祝大家都拥抱 AI！👾
 
 ## 内容共创与公开观点参考
 
