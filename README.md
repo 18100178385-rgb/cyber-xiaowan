@@ -163,3 +163,11 @@ cyber-xiaowan/
 可直接带来选题、热点、零散想法或口述草稿，获得贴合自己定位和表达的判断与稿件。卡住时给一个容易尝试的新做法，讨论充分后主动收束。
 
 需要参考小晚的公开观点时，可按需使用宿主提供的搜索或浏览器能力查找原文并附出处。使用环境可能需要登录 X；不保证覆盖所有历史内容，不自带同步服务，不读取微信聊天。
+
+## 找到作者
+
+- **X（Twitter）**：[@bbkirstry](https://x.com/bbkirstry) — AI 思考、商业观察与日常更新
+- **B 站**：[小晚不在](https://space.bilibili.com/23243547) — AI 实操教程、方法论代码动画与 AIGC 作品集
+- **小红书**：[小晚不在](https://www.xiaohongshu.com/user/profile/59a22b27f89a927cb4bc36b0) — 创意视觉、AIGC 短片与工作流分享
+- **抖音**：[小晚不在](https://www.douyin.com/user/MS4wLjABAAAA44FKfo_D-3PryZ1TaCSY7jVCAOfQ7O2BRBV6ScU3U5Tp2mApC-OLxiCJozrI3GR5) — 短视频切片与 AI 实操
+- **微信公众号 / 视频号**：搜索「小晚不在」— 深度长文沉淀
